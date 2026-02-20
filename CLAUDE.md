@@ -235,3 +235,115 @@ SPRING_ELASTICSEARCH_URIS=http://localhost:9200
 - 配置适当的监控和告警
 - 实现CI/CD流水线
 - 使用环境特定的配置文件
+
+## 版本控制工作流
+
+### Git 仓库信息
+
+- **远程仓库**: https://github.com/MoJi-X/agent-platform-demo.git
+- **当前分支**: java-mvp-v0.1
+- **Git用户**: loiter (1378409548@qq.com)
+
+### 自动提交规范
+
+Claude Code 在进行代码修改时将自动执行以下版本控制流程：
+
+#### 自动提交触发条件
+
+当进行以下操作时，将自动创建git提交：
+- 创建新文件
+- 修改现有代码文件
+- 重构代码结构
+- 添加新功能
+- 修复bug
+- 更新配置文件
+
+#### 提交信息格式
+
+提交信息将遵循以下格式：
+```
+<Type>: <Subject>
+
+<Body>
+
+Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>
+```
+
+**Type 类型**:
+- `feat`: 新功能
+- `fix`: 错误修复
+- `docs`: 文档更新
+- `style`: 代码格式调整
+- `refactor`: 代码重构
+- `test`: 测试相关
+- `chore`: 构建过程或辅助工具的变动
+
+**Subject 主题**:
+- 简明扼要地描述更改内容
+- 使用中文描述
+- 不超过50个字符
+
+**Body 正文**:
+- 详细描述更改的具体内容
+- 说明修改原因和影响
+- 列出新增或修改的文件
+
+#### 示例提交信息
+
+```
+feat: 添加用户认证功能
+
+- 实现JWT令牌生成和验证
+- 添加用户登录和注册接口
+- 配置Spring Security安全框架
+- 创建用户权限管理模块
+
+影响文件:
+- auth-service/src/main/java/com/agentplatform/auth/service/AuthService.java
+- auth-service/src/main/java/com/agentplatform/auth/controller/AuthController.java
+- auth-service/src/main/java/com/agentplatform/auth/config/SecurityConfig.java
+
+Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>
+```
+
+#### 分支管理策略
+
+- **主分支**: `java-mvp-v0.1` - 当前开发分支
+- **功能分支**: 新功能开发时创建临时分支
+- **发布分支**: 版本发布时创建
+
+#### 常用Git命令
+
+```bash
+# 查看当前状态
+git status
+
+# 查看提交历史
+git log --oneline
+
+# 查看分支信息
+git branch -a
+
+# 推送到远程仓库
+git push origin java-mvp-v0.1
+
+# 拉取最新代码
+git pull origin java-mvp-v0.1
+```
+
+#### 版本控制最佳实践
+
+1. **频繁提交**: 每次完成一个小功能或修复就提交
+2. **清晰描述**: 提交信息要清晰描述更改内容
+3. **原子提交**: 每次提交只包含相关的更改
+4. **及时推送**: 提交后及时推送到远程仓库
+5. **分支保护**: 重要分支设置保护规则
+
+#### 忽略文件配置
+
+已配置的 `.gitignore` 文件将自动忽略：
+- Maven构建输出 (`target/`)
+- IDE配置文件 (`.idea/`, `*.iml`)
+- 日志文件 (`logs/`, `*.log`)
+- 敏感配置文件
+- 操作系统临时文件
