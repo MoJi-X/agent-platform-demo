@@ -1,0 +1,20 @@
+server:
+  port: 8081
+
+# 引入共享配置
+spring:
+  config:
+    import:
+      - classpath:application-common.yml
+      - classpath:application-datasource.yml
+  application:
+    name: auth-service
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+
+# Auth服务特有配置
+jwt:
+  secret: mySecretKey
+  expiration: 86400

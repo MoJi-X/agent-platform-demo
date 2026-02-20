@@ -1,0 +1,11 @@
+server:
+  port: 8085
+
+# 引入共享配置
+spring:
+  config:
+    import:
+      - classpath:application-common.yml
+      - classpath:application-datasource.yml
+  application:
+    name: cost-service

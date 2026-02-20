@@ -1,0 +1,106 @@
+# Maven
+target/
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+bin/
+
+# Build
+build/
+out/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Sensitive configuration files
+# Comment out if you want to include these, but be careful with secrets
+# application-*.yml
+# application-*.properties
+
+# Local environment files
+.env
+.env.local
+
+# IDE specific (if using VS Code)
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Gradle (if used)
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# IntelliJ IDEA
+*.iml
+.idea/
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.metadata/
+
+# NetBeans
+nb-configuration.xml
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Files that should always be ignored
+*.swp
+*.swo
+*~
+
+# Package manager
+node_modules/  # if frontend code exists
+
+# Docker
+.dockerignore
+Dockerfile*
+!.gitignore
+
+# Test results
+**/test-results/**
+**/reports/**
+
+# Coverage directory used by JaCoCo and other coverage tools
+coverage/
+.coverage
+.coverage.*
+coveralls.json
+
+# Compiled class file
+*.class
+
+# Package Files
+*.tar.gz
+*.zip

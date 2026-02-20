@@ -1,0 +1,15 @@
+server:
+  port: 8083
+
+# 引入共享配置
+spring:
+  config:
+    import: classpath:application-common.yml
+  application:
+    name: logging-service
+  elasticsearch:
+    uris: http://localhost:9200
+
+logging:
+  level:
+    org.springframework.data.elasticsearch: DEBUG

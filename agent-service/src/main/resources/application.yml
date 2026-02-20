@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+# 引入共享配置
+spring:
+  config:
+    import:
+      - classpath:application-common.yml
+      - classpath:application-datasource.yml
+  application:
+    name: agent-service
+  jpa:
+    properties:
+      hibernate:
+        type:
+          json: com.vladmihalcea.hibernate.type.json.JsonType

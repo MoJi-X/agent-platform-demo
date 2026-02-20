@@ -1,0 +1,22 @@
+# 通用基础配置 - 所有服务共享
+
+# Redis配置
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+logging:
+  level:
+    com.agentplatform: DEBUG
+
+# Actuator管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized

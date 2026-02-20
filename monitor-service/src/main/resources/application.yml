@@ -1,0 +1,36 @@
+server:
+  port: 8084
+
+# 引入共享配置
+spring:
+  config:
+    import:
+      - classpath:application-common.yml
+      - classpath:application-datasource.yml
+  application:
+    name: monitor-service
+
+logging:
+  level:
+    org.springframework.boot.actuate: DEBUG
+
+# Monitor服务特有配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    distribution:
+      percentiles-histogram:
+        http:
+          server:
+            requests: true
